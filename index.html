@@ -1,18 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Abhiram | IoT Developer Portfolio</title>
+    <title>Bangaru Abhiram | IoT Developer</title>
 
     <style>
-
-        /* RESET */
-
         * {
             margin: 0;
             padding: 0;
@@ -21,509 +15,508 @@
         }
 
         body {
-            background: #0f172a;
-            color: white;
             font-family: Arial, sans-serif;
+            background: #08111f;
+            color: #ffffff;
             line-height: 1.6;
         }
 
-        /* NAVIGATION */
+        :root {
+            --accent: #00d9ff;
+            --card: #111f32;
+            --muted: #b5c3d4;
+        }
 
         nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #08111fee;
+            padding: 18px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 8%;
-            background: #1e293b;
-            flex-wrap: wrap;
-            gap: 15px;
+            border-bottom: 1px solid #203149;
         }
 
-        nav h2 {
-            color: #38bdf8;
-            font-size: 26px;
+        .logo {
+            color: var(--accent);
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin-left: 15px;
-            font-size: 15px;
+            transition: 0.3s;
         }
 
         nav a:hover {
-            color: #38bdf8;
+            color: var(--accent);
         }
 
-        /* HOME */
-
-        #home {
-            text-align: center;
-            padding: 85px 20px;
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
         }
 
-        /* PROFILE PHOTO */
+        section {
+            padding: 85px 10%;
+        }
 
-        .PASSPHOTO-img {
-            width: 140px;
-            height: 140px;
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 5vw, 58px);
+            margin: 12px 0;
+        }
+
+        .hero h1 span,
+        .accent {
+            color: var(--accent);
+        }
+
+        .hero p,
+        .about p {
+            color: var(--muted);
+            max-width: 650px;
+        }
+
+        .profile-img {
+            width: 280px;
+            height: 280px;
             border-radius: 50%;
             object-fit: cover;
-            object-position: center;
-            border: 4px solid #38bdf8;
-            display: block;
-            margin: 0 auto 25px;
+            border: 4px solid var(--accent);
+            box-shadow: 0 0 35px #00d9ff55;
         }
-
-        #home h1 {
-            color: #38bdf8;
-            font-size: 42px;
-            margin-bottom: 15px;
-        }
-
-        #home p {
-            font-size: 19px;
-            margin-bottom: 25px;
-        }
-
-        #typing {
-            color: #38bdf8;
-            font-weight: bold;
-        }
-
-        /* BUTTONS */
 
         .btn {
             display: inline-block;
-            background: #38bdf8;
-            color: #0f172a;
-            padding: 13px 25px;
-            border-radius: 8px;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: var(--accent);
+            color: #08111f;
             text-decoration: none;
+            border-radius: 7px;
             font-weight: bold;
-            margin: 8px;
             transition: 0.3s;
         }
 
         .btn:hover {
-            background: #7dd3fc;
-            transform: translateY(-3px);
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px #00d9ff77;
         }
 
-        /* SECTIONS */
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 40px;
+        }
 
-        section {
-            padding: 65px 8%;
+        .section-title span {
+            color: var(--accent);
+        }
+
+        .about {
+            background: #0d1929;
+        }
+
+        .about p {
+            margin: auto;
             text-align: center;
         }
 
-        section h2 {
-            color: #38bdf8;
-            font-size: 30px;
-            margin-bottom: 25px;
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
         }
 
-        section p {
-            font-size: 17px;
-            line-height: 1.8;
-            max-width: 750px;
-            margin: auto;
-        }
-
-        /* SKILLS */
-
-        .skills {
-            max-width: 850px;
-            margin: auto;
-        }
-
-        .skills span {
-            display: inline-block;
-            background: #1e293b;
-            padding: 14px 22px;
-            margin: 8px;
-            border-radius: 8px;
-            border: 1px solid #334155;
-            transition: 0.3s;
-        }
-
-        .skills span:hover {
-            background: #38bdf8;
-            color: #0f172a;
-        }
-
-        /* PROJECTS */
-
-        .project {
-            background: #1e293b;
-            padding: 30px;
+        .card {
+            background: var(--card);
+            padding: 25px;
+            border: 1px solid #263b54;
             border-radius: 12px;
-            margin: 20px auto;
-            max-width: 650px;
-            border: 1px solid #334155;
             transition: 0.3s;
         }
 
-        .project:hover {
-            transform: translateY(-5px);
-            border-color: #38bdf8;
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: var(--accent);
         }
 
-        .project h3 {
-            color: #38bdf8;
-            margin-bottom: 15px;
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 12px;
         }
 
-        /* CONTACT */
+        .card p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .contact {
+            background: #0d1929;
+            text-align: center;
+        }
+
+        .contact-box {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+        }
 
         .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
             margin-top: 25px;
         }
 
         .contact-links a {
             display: inline-block;
-            color: #38bdf8;
+            padding: 12px 22px;
+            border: 1px solid var(--accent);
+            border-radius: 7px;
+            color: var(--accent);
             text-decoration: none;
-            margin: 12px;
-            font-size: 17px;
+            transition: 0.3s;
         }
 
         .contact-links a:hover {
-            color: white;
+            background: var(--accent);
+            color: #08111f;
         }
-
-        /* FOOTER */
 
         footer {
             text-align: center;
-            padding: 25px;
-            background: #1e293b;
-            color: #cbd5e1;
+            padding: 22px;
+            color: var(--muted);
+            border-top: 1px solid #203149;
         }
 
-        /* MOBILE RESPONSIVE */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: 0.7s ease;
+        }
 
-        @media (max-width: 600px) {
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
+        @media (max-width: 768px) {
             nav {
+                padding: 15px 6%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: #08111f;
                 flex-direction: column;
+                padding: 20px 6%;
+                gap: 18px;
+                border-bottom: 1px solid #203149;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                justify-content: center;
                 text-align: center;
-            }
-
-            nav a {
-                display: inline-block;
-                margin: 7px;
-            }
-
-            #home h1 {
-                font-size: 30px;
-            }
-
-            #home p {
-                font-size: 16px;
+                padding-top: 55px;
             }
 
             .profile-img {
-                width: 120px;
-                height: 120px;
+                width: 210px;
+                height: 210px;
             }
 
             section {
-                padding: 45px 5%;
+                padding: 65px 7%;
             }
 
+            .section-title {
+                font-size: 29px;
+            }
         }
-
     </style>
-
 </head>
 
 <body>
 
-    <!-- NAVIGATION BAR -->
-
+    <!-- NAVBAR -->
     <nav>
+        <div class="logo">Abhiram.</div>
 
-        <h2>Abhiram.</h2>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+            ☰
+        </button>
 
-        <div>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#certifications">Certificates</a>
-            <a href="#contact">Contact</a>
-        </div>
-
+        <ul id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
     </nav>
 
+    <!-- HOME -->
+    <section class="hero" id="home">
+        <div>
+            <p class="accent">HELLO, WELCOME TO MY PORTFOLIO</p>
 
-    <!-- HOME SECTION -->
+            <h1>I'm <span>Bangaru Abhiram</span></h1>
 
-    <section id="home">
+            <h2>IoT Developer | B.Tech ECE Student</h2>
 
-        <img src="PASSPHOTO.jpg.jpeg"
-             alt="Abhiram Profile Photo"
-             class="PASSPHOTO-img">
+            <p>
+                Passionate about Internet of Things, Arduino, ESP32,
+                Python and smart technology solutions.
+                I enjoy learning new technologies and building
+                real-world projects.
+            </p>
 
-        <h1>Hi, I'm Abhiram</h1>
+            <a href="Bangaru_Abhiram_Resume.pdf"
+               class="btn"
+               download>
+                Download Resume
+            </a>
+        </div>
 
-        <p>
-            B.Tech ECE Student |
-            <span id="typing"></span>
-        </p>
-
-        <a href="#about" class="btn">
-            Explore My Portfolio
-        </a>
-
-        <a href="Bangaru_Abhiram_Resume.pdf" class="btn" download>
-            Download Resume
-        </a>
-
+        <div>
+            <img src="PASSPHOTO.jpg.jpeg"
+                 alt="Bangaru Abhiram Profile Photo"
+                 class="profile-img">
+        </div>
     </section>
 
-
-    <!-- ABOUT ME -->
-
-    <section id="about">
-
-        <h2>About Me</h2>
+    <!-- ABOUT -->
+    <section class="about reveal" id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
 
         <p>
-            I am a B.Tech Electronics and Communication
-            Engineering student passionate about Internet
-            of Things, Arduino, ESP32 and technology.
-
-            I enjoy learning new technologies and developing
-            innovative real-time projects.
-
-            My career goal is to become a professional
-            IoT Developer.
+            I am a third-year B.Tech Electronics and Communication
+            Engineering student with a strong interest in Internet
+            of Things (IoT). I am developing my skills in Arduino,
+            ESP32, Python and networking. My goal is to become an
+            IoT Developer and build innovative technology solutions
+            that solve real-world problems.
         </p>
-
     </section>
-
 
     <!-- SKILLS -->
+    <section class="reveal" id="skills">
+        <h2 class="section-title">My <span>Skills</span></h2>
 
-    <section id="skills">
+        <div class="grid">
+            <div class="card">
+                <h3>IoT</h3>
+                <p>Internet of Things fundamentals and smart monitoring systems.</p>
+            </div>
 
-        <h2>My Technical Skills</h2>
+            <div class="card">
+                <h3>Arduino</h3>
+                <p>Microcontroller programming and sensor interfacing.</p>
+            </div>
 
-        <div class="skills">
+            <div class="card">
+                <h3>ESP32</h3>
+                <p>Learning ESP32 development and connected devices.</p>
+            </div>
 
-            <span>Internet of Things</span>
-            <span>Arduino</span>
-            <span>ESP32</span>
-            <span>Python</span>
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>Networking</span>
-            <span>C Programming</span>
+            <div class="card">
+                <h3>Python</h3>
+                <p>Python programming fundamentals.</p>
+            </div>
 
+            <div class="card">
+                <h3>Networking</h3>
+                <p>Networking fundamentals and Cisco Packet Tracer.</p>
+            </div>
+
+            <div class="card">
+                <h3>HTML & CSS</h3>
+                <p>Personal portfolio website development.</p>
+            </div>
         </div>
-
     </section>
-
 
     <!-- PROJECTS -->
+    <section class="about reveal" id="projects">
+        <h2 class="section-title">My <span>Projects</span></h2>
 
-    <section id="projects">
+        <div class="grid">
+            <div class="card">
+                <h3>AI + IoT Plant Disease Detection</h3>
+                <p>
+                    AI and IoT-based plant disease detection
+                    and smart monitoring system designed
+                    to support smart agriculture.
+                </p>
+            </div>
 
-        <h2>My Projects</h2>
+            <div class="card">
+                <h3>Ultrasonic Distance Measurement</h3>
+                <p>
+                    Arduino-based distance measurement project
+                    using an ultrasonic sensor, simulated in Wokwi.
+                </p>
+            </div>
 
-        <div class="project">
-
-            <h3>AI + IoT Plant Disease Detection</h3>
-
-            <p>
-                AI and IoT based plant disease detection
-                and smart monitoring system.
-
-                This project focuses on plant health monitoring
-                using technology.
-            </p>
-
+            <div class="card">
+                <h3>Personal Portfolio Website</h3>
+                <p>
+                    Responsive personal website built using
+                    HTML, CSS and JavaScript.
+                </p>
+            </div>
         </div>
-
-        <div class="project">
-
-            <h3>IoT Practical Projects</h3>
-
-            <p>
-                Learning and experimenting with Arduino,
-                ESP32, sensors and IoT technologies.
-            </p>
-
-        </div>
-
     </section>
-
 
     <!-- CERTIFICATIONS -->
+    <section class="reveal" id="certifications">
+        <h2 class="section-title">My <span>Certifications</span></h2>
 
-    <section id="certifications">
+        <div class="grid">
+            <div class="card">
+                <h3>Introduction to IoT and Digital Transformation</h3>
+                <p>Cisco Networking Academy</p>
+            </div>
 
-        <h2>My Certifications</h2>
+            <div class="card">
+                <h3>Python Essentials 1</h3>
+                <p>Cisco Networking Academy</p>
+            </div>
 
-        <div class="project">
+            <div class="card">
+                <h3>Python Essentials 2</h3>
+                <p>Cisco Networking Academy</p>
+            </div>
 
-            <h3>Introduction to IoT and Digital Transformation</h3>
+            <div class="card">
+                <h3>Networking Basics</h3>
+                <p>Cisco Networking Academy</p>
+            </div>
 
-            <p>Cisco Networking Academy</p>
+            <div class="card">
+                <h3>Exploring Internet of Things with Cisco Packet Tracer</h3>
+                <p>Cisco Networking Academy</p>
+            </div>
 
+            <div class="card">
+                <h3>Getting Started with Cisco Packet Tracer</h3>
+                <p>Cisco Networking Academy</p>
+            </div>
         </div>
-
-        <div class="project">
-
-            <h3>Python Essentials 1 & 2</h3>
-
-            <p>Cisco Networking Academy</p>
-
-        </div>
-
-        <div class="project">
-
-            <h3>Networking Basics</h3>
-
-            <p>Cisco Networking Academy</p>
-
-        </div>
-
-        <div class="project">
-
-            <h3>Exploring Internet of Things with Cisco Packet Tracer</h3>
-
-            <p>Cisco Networking Academy</p>
-
-        </div>
-
-        <div class="project">
-
-            <h3>Getting Started with Cisco Packet Tracer</h3>
-
-            <p>Cisco Networking Academy</p>
-
-        </div>
-
     </section>
-
 
     <!-- CONTACT -->
+    <section class="contact reveal" id="contact">
+        <h2 class="section-title">Contact <span>Me</span></h2>
 
-    <section id="contact">
+        <div class="contact-box">
+            <p>
+                Interested in IoT, technology, projects or opportunities?
+                Feel free to connect with me.
+            </p>
 
-        <h2>Contact Me</h2>
+            <div class="contact-links">
 
-        <p>
-            Interested in IoT projects, internships
-            and technology opportunities?
+                <a href="mailto:24331a0412@mvgrce.edu.in">
+                    Email Me
+                </a>
 
-            Feel free to connect with me.
-        </p>
+                <a href="https://www.linkedin.com/in/abhiram-bangaru-51897730b"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn
+                </a>
 
-        <div class="contact-links">
+                <a href="https://github.com/bangaruabhiram"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub
+                </a>
 
-            <a href="mailto:24331a0412@mvgrce.edu.in">
-                Email Me
-            </a>
-
-            <a href="https://www.linkedin.com/in/abhiram-bangaru-51897730b"
-               target="_blank">
-                LinkedIn
-            </a>
-
-            <a href="https://github.com/bangaruabhiram"
-               target="_blank">
-                GitHub
-            </a>
-
+            </div>
         </div>
-
     </section>
 
-
     <!-- FOOTER -->
-
     <footer>
-
-        <p>
-            © 2026 Abhiram. All Rights Reserved.
-        </p>
-
+        <p>© 2026 Bangaru Abhiram | All Rights Reserved</p>
     </footer>
 
-
-    <!-- JAVASCRIPT TYPING ANIMATION -->
-
+    <!-- JAVASCRIPT -->
     <script>
+        // Mobile navigation
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
 
-        const titles = [
-            "Aspiring IoT Developer",
-            "ECE Student",
-            "Arduino Enthusiast",
-            "ESP32 Learner"
-        ];
+        menuBtn.addEventListener("click", function () {
+            navLinks.classList.toggle("show");
+        });
 
-        let titleIndex = 0;
-        let charIndex = 0;
-        let deleting = false;
+        // Close mobile menu after clicking a link
+        document.querySelectorAll("#navLinks a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("show");
+            });
+        });
 
-        function typeEffect() {
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll(".reveal");
 
-            const typingElement =
-                document.getElementById("typing");
+        function revealOnScroll() {
+            revealElements.forEach(function (element) {
+                const position = element.getBoundingClientRect().top;
+                const screenHeight = window.innerHeight;
 
-            const currentTitle = titles[titleIndex];
-
-            if (!deleting) {
-
-                typingElement.textContent =
-                    currentTitle.substring(0, charIndex + 1);
-
-                charIndex++;
-
-                if (charIndex === currentTitle.length) {
-
-                    deleting = true;
-
-                    setTimeout(typeEffect, 1500);
-
-                    return;
+                if (position < screenHeight - 100) {
+                    element.classList.add("active");
                 }
-
-                setTimeout(typeEffect, 100);
-
-            } else {
-
-                typingElement.textContent =
-                    currentTitle.substring(0, charIndex - 1);
-
-                charIndex--;
-
-                if (charIndex === 0) {
-
-                    deleting = false;
-
-                    titleIndex =
-                        (titleIndex + 1) % titles.length;
-
-                    setTimeout(typeEffect, 400);
-
-                    return;
-                }
-
-                setTimeout(typeEffect, 50);
-
-            }
-
+            });
         }
 
-        typeEffect();
-
+        window.addEventListener("scroll", revealOnScroll);
+        revealOnScroll();
     </script>
 
 </body>
-
 </html>
